@@ -95,10 +95,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenWizard }) => {
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         onFocus={() => setIsPaused(true)}
-        onBlur={() => {
-          setIsPaused(false);
-          setProgressKey((k) => k + 1);
-        }}
+        onBlur={() => setIsPaused(false)}
         aria-label="Interactive Client Showcase Carousel"
         role="region"
         style={{ 
@@ -111,108 +108,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenWizard }) => {
           position: 'relative'
         }}
       >
-        {/* WhatsApp-Style Segmented Status Navigation */}
+        {/* Clean Editorial Header & Pill Pagination */}
         <div style={{ marginBottom: '1.1rem', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.85rem' }}>
-          <div
-            role="tablist"
-            aria-label="Client Industry Verticals"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              width: '100%',
-            }}
-          >
-            {TABS.map((tab, idx) => {
-              const activeIndex = TABS.findIndex((t) => t.id === activeTab);
-              const isActive = idx === activeIndex;
-              const isCompleted = idx < activeIndex;
-
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={tab.label}
-                  title={tab.label}
-                  onClick={() => handleTabClick(tab.id)}
-                  onMouseEnter={() => setHoveredTab(tab.id)}
-                  onMouseLeave={() => setHoveredTab(null)}
-                  style={{
-                    flex: 1,
-                    background: 'transparent',
-                    border: 'none',
-                    padding: '0.5rem 0',
-                    cursor: 'pointer',
-                    position: 'relative',
-                    display: 'flex',
-                    alignItems: 'center',
-                  }}
-                >
-                  {hoveredTab === tab.id && (
-                    <span
-                      style={{
-                        position: 'absolute',
-                        bottom: '100%',
-                        left: '50%',
-                        transform: 'translateX(-50%)',
-                        marginBottom: '4px',
-                        background: '#0B0F19',
-                        color: '#FFFFFF',
-                        border: '1px solid rgba(255,255,255,0.16)',
-                        padding: '0.22rem 0.6rem',
-                        borderRadius: '999px',
-                        fontSize: '0.72rem',
-                        fontWeight: 600,
-                        whiteSpace: 'nowrap',
-                        pointerEvents: 'none',
-                        boxShadow: '0 6px 18px rgba(0,0,0,0.45)',
-                        zIndex: 20,
-                      }}
-                    >
-                      {tab.label}
-                    </span>
-                  )}
-
-                  <span
-                    style={{
-                      display: 'block',
-                      width: '100%',
-                      height: isActive ? '4px' : '3px',
-                      borderRadius: '999px',
-                      background: isCompleted
-                        ? 'rgba(245, 158, 11, 0.55)'
-                        : hoveredTab === tab.id
-                        ? 'rgba(255, 255, 255, 0.38)'
-                        : 'rgba(255, 255, 255, 0.16)',
-                      overflow: 'hidden',
-                      position: 'relative',
-                      transition: 'height 0.2s ease, background 0.2s ease',
-                    }}
-                  >
-                    {isActive && (
-                      <span
-                        key={`progress-${tab.id}-${progressKey}`}
-                        className="hero-tab-progress-bar"
-                        style={{
-                          position: 'absolute',
-                          top: 0,
-                          left: 0,
-                          bottom: 0,
-                          background: 'linear-gradient(90deg, #F59E0B, #FDE68A)',
-                          borderRadius: '999px',
-                          animation: `tabProgressBar ${AUTO_CYCLE_INTERVAL}ms linear forwards`,
-                          animationPlayState: isPaused ? 'paused' : 'running',
-                        }}
-                      />
-                    )}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
           {(() => {
             const activeIndex = TABS.findIndex((t) => t.id === activeTab);
             const currentTab = TABS[activeIndex] ?? TABS[0];
@@ -222,8 +119,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenWizard }) => {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  marginTop: '0.2rem',
                   gap: '0.75rem',
+                  flexWrap: 'wrap',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', minWidth: 0 }}>
@@ -254,18 +151,51 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenWizard }) => {
                   </span>
                 </div>
 
-                <span
-                  style={{
-                    fontSize: '0.7rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.08em',
-                    color: isPaused ? '#FBBF24' : 'var(--text-muted)',
-                    opacity: 0.85,
-                    flexShrink: 0,
-                  }}
-                >
-                  {isPaused ? 'Paused' : 'Live Preview'}
-                </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
+                  <div
+                    role="tablist"
+                    aria-label="Client Industry Verticals"
+                    style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}
+                  >
+                    {TABS.map((tab, idx) => {
+                      const isActive = idx === activeIndex;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          aria-label={tab.label}
+                          title={tab.label}
+                          onClick={() => handleTabClick(tab.id)}
+                          className="hero-pill-dot"
+                          style={{
+                            width: isActive ? '24px' : '6px',
+                            height: '6px',
+                            borderRadius: '999px',
+                            border: 'none',
+                            padding: 0,
+                            cursor: 'pointer',
+                            background: isActive ? '#FBBF24' : 'rgba(255, 255, 255, 0.22)',
+                          }}
+                        />
+                      );
+                    })}
+                  </div>
+
+                  <span
+                    style={{
+                      fontSize: '0.7rem',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.08em',
+                      color: isPaused ? '#FBBF24' : 'var(--text-muted)',
+                      opacity: 0.85,
+                      flexShrink: 0,
+                    }}
+                  >
+                    {isPaused ? 'Paused' : 'Live Preview'}
+                  </span>
+                </div>
               </div>
             );
           })()}
