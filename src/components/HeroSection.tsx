@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 
 interface HeroSectionProps {
   onOpenWizard: () => void;
@@ -19,33 +19,34 @@ const TABS: TabItem[] = [
   { id: 'paf', label: 'Neuro-Clinical & EdTech' },
 ];
 
-const AUTO_CYCLE_INTERVAL = 5000;
+const AUTO_CYCLE_INTERVAL = 6500;
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenWizard }) => {
   const [activeTab, setActiveTab] = useState<TabType>('stone');
   const [isPaused, setIsPaused] = useState(false);
-  const [progressKey, setProgressKey] = useState(0);
-  const [hoveredTab, setHoveredTab] = useState<TabType | null>(null);
+  const [direction, setDirection] = useState<'next' | 'prev'>('next');
 
   const goToNextTab = useCallback(() => {
+    setDirection('next');
     setActiveTab((prev) => {
       const idx = TABS.findIndex((t) => t.id === prev);
       return TABS[(idx + 1) % TABS.length].id;
     });
-    setProgressKey((k) => k + 1);
   }, []);
 
   const goToPrevTab = useCallback(() => {
+    setDirection('prev');
     setActiveTab((prev) => {
       const idx = TABS.findIndex((t) => t.id === prev);
       return TABS[(idx - 1 + TABS.length) % TABS.length].id;
     });
-    setProgressKey((k) => k + 1);
   }, []);
 
   const handleTabClick = (tabId: TabType) => {
+    const currentIdx = TABS.findIndex((t) => t.id === activeTab);
+    const nextIdx = TABS.findIndex((t) => t.id === tabId);
+    setDirection(nextIdx >= currentIdx ? 'next' : 'prev');
     setActiveTab(tabId);
-    setProgressKey((k) => k + 1);
   };
 
   useEffect(() => {
@@ -59,10 +60,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenWizard }) => {
   }, [isPaused, activeTab, goToNextTab]);
 
   const handleMouseEnter = () => setIsPaused(true);
-  const handleMouseLeave = () => {
-    setIsPaused(false);
-    setProgressKey((k) => k + 1);
-  };
+  const handleMouseLeave = () => setIsPaused(false);
+  const slideClass = direction === 'next' ? 'hero-slide-next' : 'hero-slide-prev';
 
   return (
     <section className="hub-hero" style={{ padding: '3rem 1rem 4rem', maxWidth: '1200px', margin: '0 auto' }}>
@@ -336,7 +335,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenWizard }) => {
           {activeTab === 'stone' && (
             <div 
               key="slide-stone"
-              className="hero-slide-enter"
+              className={slideClass}
               style={{ minHeight: '340px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', backgroundImage: 'linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url("/sedemson_stone_hero.webp")', backgroundSize: 'cover', backgroundPosition: 'center', color: '#fff', padding: '2rem 2.8rem', textAlign: 'center' }}
             >
               <span style={{ fontSize: '0.74rem', fontWeight: 750, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold-accent)', marginBottom: '0.4rem', display: 'block' }}>Featured B2B Client</span>
@@ -352,7 +351,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenWizard }) => {
           {activeTab === 'fashion' && (
             <div 
               key="slide-fashion"
-              className="hero-slide-enter"
+              className={slideClass}
               style={{ minHeight: '340px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', backgroundImage: 'linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url("/emewear/emewear_hero.webp")', backgroundSize: 'cover', backgroundPosition: 'top', color: '#fff', padding: '2rem 2.8rem', textAlign: 'center' }}
             >
               <span style={{ fontSize: '0.74rem', fontWeight: 750, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold-accent)', marginBottom: '0.4rem', display: 'block' }}>E-Commerce Showcase</span>
@@ -368,7 +367,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenWizard }) => {
           {activeTab === 'foundation' && (
             <div 
               key="slide-foundation"
-              className="hero-slide-enter"
+              className={slideClass}
               style={{ minHeight: '340px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', backgroundImage: 'linear-gradient(rgba(7, 30, 74, 0.78), rgba(0, 59, 153, 0.82)), url("/ansah-delali/cohort-group.webp")', backgroundSize: 'cover', backgroundPosition: 'center', color: '#fff', padding: '2rem 2.8rem', textAlign: 'center' }}
             >
               <span style={{ fontSize: '0.74rem', fontWeight: 750, letterSpacing: '2px', textTransform: 'uppercase', color: '#FDBA74', marginBottom: '0.4rem', display: 'block' }}>Featured Social Impact Initiative</span>
@@ -384,7 +383,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenWizard }) => {
           {activeTab === 'paf' && (
             <div
               key="slide-paf"
-              className="hero-slide-enter"
+              className={slideClass}
               style={{ minHeight: '340px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', backgroundImage: 'linear-gradient(rgba(11, 37, 69, 0.84), rgba(19, 49, 92, 0.88)), url("/paf/hero-banner.jpg")', backgroundSize: 'cover', backgroundPosition: 'center', color: '#fff', padding: '2rem 2.8rem', textAlign: 'center' }}
             >
               <span style={{ fontSize: '0.74rem', fontWeight: 750, letterSpacing: '2px', textTransform: 'uppercase', color: '#FDE68A', marginBottom: '0.4rem', display: 'block' }}>Featured Neuro-Clinical &amp; Inclusive EdTech PWA</span>
@@ -400,7 +399,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenWizard }) => {
           {activeTab === 'pastries' && (
             <div 
               key="slide-pastries"
-              className="hero-slide-enter"
+              className={slideClass}
               style={{ minHeight: '340px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', backgroundImage: 'linear-gradient(rgba(45, 24, 16, 0.78), rgba(74, 44, 26, 0.82)), url("/susans-pastries/hero-banner.webp")', backgroundSize: 'cover', backgroundPosition: 'center', color: '#fff', padding: '2rem 2.8rem', textAlign: 'center' }}
             >
               <span style={{ fontSize: '0.74rem', fontWeight: 750, letterSpacing: '2px', textTransform: 'uppercase', color: '#FDBA74', marginBottom: '0.4rem', display: 'block' }}>Food & Beverage Showcase</span>
