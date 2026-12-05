@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 
 interface HeroSectionProps {
   onOpenWizard: () => void;
@@ -19,12 +19,13 @@ const TABS: TabItem[] = [
   { id: 'paf', label: 'Neuro-Clinical & EdTech' },
 ];
 
-const AUTO_CYCLE_INTERVAL = 6500;
+const AUTO_CYCLE_INTERVAL = 7500;
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenWizard }) => {
   const [activeTab, setActiveTab] = useState<TabType>('stone');
   const [isPaused, setIsPaused] = useState(false);
   const [direction, setDirection] = useState<'next' | 'prev'>('next');
+  const pointerStartX = useRef<number | null>(null);
 
   const goToNextTab = useCallback(() => {
     setDirection('next');
@@ -202,7 +203,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenWizard }) => {
         </div>
 
         {/* Demo Content Mockup Display with Smooth Cross-Fade */}
-        <div style={{ borderRadius: '12px', overflow: 'hidden', minHeight: '340px', height: 'auto', position: 'relative', background: '#0d1117' }}>
+        <div className={hero-slides-stack } style={{ borderRadius: '14px', overflow: 'hidden', minHeight: '360px', position: 'relative', background: '#090d14', display: 'grid' }}>
           {/* Arrow navigation buttons */}
           <button
             onClick={goToPrevTab}
@@ -262,85 +263,143 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenWizard }) => {
             </svg>
           </button>
 
-          {activeTab === 'stone' && (
-            <div 
-              key="slide-stone"
-              className={slideClass}
-              style={{ minHeight: '340px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', backgroundImage: 'linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url("/sedemson_stone_hero.webp")', backgroundSize: 'cover', backgroundPosition: 'center', color: '#fff', padding: '2rem 2.8rem', textAlign: 'center' }}
-            >
-              <span style={{ fontSize: '0.74rem', fontWeight: 750, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold-accent)', marginBottom: '0.4rem', display: 'block' }}>Featured B2B Client</span>
-              <h2 style={{ fontSize: 'clamp(1.25rem, 4.5vw, 2rem)', fontFamily: 'var(--font-heading)', fontWeight: 800 }}>Sedemson Stone Craftsmanship</h2>
-              <p style={{ maxWidth: '500px', fontSize: '0.88rem', opacity: 0.85, marginTop: '0.5rem' }}>Natural Stone Cladding & Architectural Finishes across Ghana.</p>
-              <a href="/sedemson-stone/index.html" target="_blank" rel="noopener noreferrer" style={{ marginTop: '1.2rem', color: '#F8FAFC', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', padding: '0.35rem 0.9rem', borderRadius: '50px', fontWeight: 650, fontSize: '0.8rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-                <span>Explore Client Showcase</span>
-                <span>➔</span>
-              </a>
-            </div>
-          )}
+          {[
+            {
+              id: 'stone' as TabType,
+              tag: 'Featured B2B Client',
+              tagColor: 'var(--gold-accent)',
+              title: 'Sedemson Stone Craftsmanship',
+              desc: 'Natural Stone Cladding & Architectural Finishes across Ghana.',
+              cta: 'Explore Client Showcase',
+              href: '/sedemson-stone/index.html',
+              bgImage: '/sedemson_stone_hero.webp',
+              bgPos: 'center',
+              overlay: 'linear-gradient(135deg, rgba(6, 10, 18, 0.82) 0%, rgba(12, 18, 30, 0.66) 100%)',
+              btnStyle: { color: '#F8FAFC', background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.25)', fontWeight: 650, fontSize: '0.82rem', padding: '0.45rem 1.05rem' },
+            },
+            {
+              id: 'fashion' as TabType,
+              tag: 'E-Commerce Showcase',
+              tagColor: 'var(--gold-accent)',
+              title: 'Emewear Plus-Size Ankara',
+              desc: 'Handcrafted Ankara wide-leg cargo trousers & royal batik palazzo sets.',
+              cta: 'Explore Client Showcase',
+              href: '/emewear/index.html',
+              bgImage: '/emewear/emewear_hero.webp',
+              bgPos: 'top',
+              overlay: 'linear-gradient(135deg, rgba(10, 8, 16, 0.82) 0%, rgba(24, 16, 32, 0.66) 100%)',
+              btnStyle: { color: '#F8FAFC', background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.25)', fontWeight: 650, fontSize: '0.82rem', padding: '0.45rem 1.05rem' },
+            },
+            {
+              id: 'foundation' as TabType,
+              tag: 'Featured Social Impact Initiative',
+              tagColor: '#FDBA74',
+              title: 'Ansah Delali Foundation',
+              desc: 'Giving Back, Rising Together — Educational mentorship, SkillUp 2.0 outreach, and digital skills empowerment across Ghana.',
+              cta: 'Explore Foundation Portal',
+              href: '/ansah-delali/index.html',
+              bgImage: '/ansah-delali/cohort-group.webp',
+              bgPos: 'center',
+              overlay: 'linear-gradient(135deg, rgba(7, 30, 74, 0.82) 0%, rgba(0, 59, 153, 0.78) 100%)',
+              btnStyle: { color: '#FFFFFF', background: '#0052CC', border: '1px solid rgba(255,255,255,0.32)', fontWeight: 700, fontSize: '0.84rem', padding: '0.5rem 1.15rem' },
+            },
+            {
+              id: 'pastries' as TabType,
+              tag: 'Food & Beverage Showcase',
+              tagColor: '#FDBA74',
+              title: "Susan's Pastries & Drinks",
+              desc: 'Artisanal Ghanaian pastries, custom celebration cakes & fresh fruit juices — order directly via WhatsApp.',
+              cta: 'Explore Pastries Showcase',
+              href: '/susans-pastries/index.html',
+              bgImage: '/susans-pastries/hero-banner.webp',
+              bgPos: 'center',
+              overlay: 'linear-gradient(135deg, rgba(45, 24, 16, 0.82) 0%, rgba(74, 44, 26, 0.76) 100%)',
+              btnStyle: { color: '#FFFFFF', background: '#E8922F', border: '1px solid rgba(255,255,255,0.32)', fontWeight: 700, fontSize: '0.84rem', padding: '0.5rem 1.15rem' },
+            },
+            {
+              id: 'paf' as TabType,
+              tag: 'Featured Neuro-Clinical & Inclusive EdTech PWA',
+              tagColor: '#FDE68A',
+              title: 'Potentials Aid Foundation',
+              desc: 'Unlocking Potentials, Empowering Learners — Interactive SLD screening, multidisciplinary specialist referrals & 10 skills academies across Ghana.',
+              cta: 'Explore PAF Mobile App',
+              href: '/paf/index.html',
+              bgImage: '/paf/hero-banner.jpg',
+              bgPos: 'center',
+              overlay: 'linear-gradient(135deg, rgba(11, 37, 69, 0.86) 0%, rgba(19, 49, 92, 0.84) 100%)',
+              btnStyle: { color: '#0B2545', background: '#FDE68A', border: '1px solid rgba(255,255,255,0.38)', fontWeight: 700, fontSize: '0.84rem', padding: '0.5rem 1.15rem' },
+            },
+          ].map((slide) => {
+            const isActive = activeTab === slide.id;
+            return (
+              <div
+                key={slide.id}
+                aria-hidden={!isActive}
+                className={`hero-slide-layer ${isActive ? `is-active dir-${direction}` : `is-inactive dir-${direction}`}`}
+                style={{
+                  gridArea: '1 / 1',
+                  minHeight: '360px',
+                  position: 'relative',
+                  overflow: 'hidden',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  color: '#fff',
+                  padding: '2.4rem 3.2rem',
+                  textAlign: 'center',
+                  pointerEvents: isActive ? 'auto' : 'none',
+                }}
+              >
+                {/* Ken Burns Ambient Photo Layer */}
+                <div
+                  className="hero-slide-bg"
+                  style={{
+                    position: 'absolute',
+                    inset: '-5%',
+                    backgroundImage: `${slide.overlay}, url("${slide.bgImage}")`,
+                    backgroundSize: 'cover',
+                    backgroundPosition: slide.bgPos,
+                    zIndex: 0,
+                  }}
+                />
 
-          {activeTab === 'fashion' && (
-            <div 
-              key="slide-fashion"
-              className={slideClass}
-              style={{ minHeight: '340px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', backgroundImage: 'linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url("/emewear/emewear_hero.webp")', backgroundSize: 'cover', backgroundPosition: 'top', color: '#fff', padding: '2rem 2.8rem', textAlign: 'center' }}
-            >
-              <span style={{ fontSize: '0.74rem', fontWeight: 750, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold-accent)', marginBottom: '0.4rem', display: 'block' }}>E-Commerce Showcase</span>
-              <h2 style={{ fontSize: 'clamp(1.25rem, 4.5vw, 2rem)', fontFamily: 'var(--font-heading)', fontWeight: 800 }}>Emewear Plus-Size Ankara</h2>
-              <p style={{ maxWidth: '500px', fontSize: '0.88rem', opacity: 0.85, marginTop: '0.5rem' }}>Handcrafted Ankara wide-leg cargo trousers & royal batik palazzo sets.</p>
-              <a href="/emewear/index.html" target="_blank" rel="noopener noreferrer" style={{ marginTop: '1.2rem', color: '#F8FAFC', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', padding: '0.35rem 0.9rem', borderRadius: '50px', fontWeight: 650, fontSize: '0.8rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-                <span>Explore Client Showcase</span>
-                <span>➔</span>
-              </a>
-            </div>
-          )}
-
-          {activeTab === 'foundation' && (
-            <div 
-              key="slide-foundation"
-              className={slideClass}
-              style={{ minHeight: '340px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', backgroundImage: 'linear-gradient(rgba(7, 30, 74, 0.78), rgba(0, 59, 153, 0.82)), url("/ansah-delali/cohort-group.webp")', backgroundSize: 'cover', backgroundPosition: 'center', color: '#fff', padding: '2rem 2.8rem', textAlign: 'center' }}
-            >
-              <span style={{ fontSize: '0.74rem', fontWeight: 750, letterSpacing: '2px', textTransform: 'uppercase', color: '#FDBA74', marginBottom: '0.4rem', display: 'block' }}>Featured Social Impact Initiative</span>
-              <h2 style={{ fontSize: 'clamp(1.25rem, 4.5vw, 2rem)', fontFamily: 'var(--font-heading)', fontWeight: 800 }}>Ansah Delali Foundation</h2>
-              <p style={{ maxWidth: '520px', fontSize: '0.88rem', opacity: 0.92, marginTop: '0.5rem' }}>Giving Back, Rising Together — Educational mentorship, SkillUp 1.0 outreach, and digital skills empowerment across Ghana.</p>
-              <a href="/ansah-delali/index.html" target="_blank" rel="noopener noreferrer" style={{ marginTop: '1.2rem', color: '#FFFFFF', background: '#0052CC', border: '1px solid rgba(255,255,255,0.3)', padding: '0.45rem 1.1rem', borderRadius: '50px', fontWeight: 700, fontSize: '0.84rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', boxShadow: '0 4px 12px rgba(0,0,0,0.2)' }}>
-                <span>Explore Foundation Portal</span>
-                <span>➔</span>
-              </a>
-            </div>
-          )}
-
-          {activeTab === 'paf' && (
-            <div
-              key="slide-paf"
-              className={slideClass}
-              style={{ minHeight: '340px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', backgroundImage: 'linear-gradient(rgba(11, 37, 69, 0.84), rgba(19, 49, 92, 0.88)), url("/paf/hero-banner.jpg")', backgroundSize: 'cover', backgroundPosition: 'center', color: '#fff', padding: '2rem 2.8rem', textAlign: 'center' }}
-            >
-              <span style={{ fontSize: '0.74rem', fontWeight: 750, letterSpacing: '2px', textTransform: 'uppercase', color: '#FDE68A', marginBottom: '0.4rem', display: 'block' }}>Featured Neuro-Clinical &amp; Inclusive EdTech PWA</span>
-              <h2 style={{ fontSize: 'clamp(1.25rem, 4.5vw, 2rem)', fontFamily: 'var(--font-heading)', fontWeight: 800 }}>Potentials Aid Foundation</h2>
-              <p style={{ maxWidth: '520px', fontSize: '0.88rem', opacity: 0.92, marginTop: '0.5rem' }}>Unlocking Potentials, Empowering Learners — Interactive SLD screening, multidisciplinary specialist referrals &amp; 10 skills academies across Ghana.</p>
-              <a href="/paf/index.html" target="_blank" rel="noopener noreferrer" style={{ marginTop: '1.2rem', color: '#0B2545', background: '#FDE68A', border: '1px solid rgba(255,255,255,0.35)', padding: '0.45rem 1.1rem', borderRadius: '50px', fontWeight: 700, fontSize: '0.84rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', boxShadow: '0 4px 12px rgba(0,0,0,0.2)' }}>
-                <span>Explore PAF Mobile App</span>
-                <span>➔</span>
-              </a>
-            </div>
-          )}
-
-          {activeTab === 'pastries' && (
-            <div 
-              key="slide-pastries"
-              className={slideClass}
-              style={{ minHeight: '340px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', backgroundImage: 'linear-gradient(rgba(45, 24, 16, 0.78), rgba(74, 44, 26, 0.82)), url("/susans-pastries/hero-banner.webp")', backgroundSize: 'cover', backgroundPosition: 'center', color: '#fff', padding: '2rem 2.8rem', textAlign: 'center' }}
-            >
-              <span style={{ fontSize: '0.74rem', fontWeight: 750, letterSpacing: '2px', textTransform: 'uppercase', color: '#FDBA74', marginBottom: '0.4rem', display: 'block' }}>Food & Beverage Showcase</span>
-              <h2 style={{ fontSize: 'clamp(1.25rem, 4.5vw, 2rem)', fontFamily: 'var(--font-heading)', fontWeight: 800 }}>Susan's Pastries & Drinks</h2>
-              <p style={{ maxWidth: '520px', fontSize: '0.88rem', opacity: 0.92, marginTop: '0.5rem' }}>Artisanal Ghanaian pastries, custom celebration cakes & fresh fruit juices — order directly via WhatsApp.</p>
-              <a href="/susans-pastries/index.html" target="_blank" rel="noopener noreferrer" style={{ marginTop: '1.2rem', color: '#FFFFFF', background: '#E8922F', border: '1px solid rgba(255,255,255,0.3)', padding: '0.45rem 1.1rem', borderRadius: '50px', fontWeight: 700, fontSize: '0.84rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', boxShadow: '0 4px 12px rgba(0,0,0,0.2)' }}>
-                <span>Explore Pastries Showcase</span>
-                <span>➔</span>
-              </a>
-            </div>
-          )}
+                {/* Foreground Content */}
+                <div className="hero-slide-content" style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                  <span style={{ fontSize: '0.74rem', fontWeight: 750, letterSpacing: '2px', textTransform: 'uppercase', color: slide.tagColor, marginBottom: '0.45rem', display: 'block' }}>
+                    {slide.tag}
+                  </span>
+                  <h2 style={{ fontSize: 'clamp(1.3rem, 4.5vw, 2.05rem)', fontFamily: 'var(--font-heading)', fontWeight: 800, letterSpacing: '-0.02em' }}>
+                    {slide.title}
+                  </h2>
+                  <p style={{ maxWidth: '520px', fontSize: '0.9rem', opacity: 0.9, marginTop: '0.55rem', lineHeight: 1.6 }}>
+                    {slide.desc}
+                  </p>
+                  <a
+                    href={slide.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={isActive ? 0 : -1}
+                    className="hero-slide-cta"
+                    style={{
+                      marginTop: '1.3rem',
+                      borderRadius: '50px',
+                      textDecoration: 'none',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.4rem',
+                      boxShadow: '0 6px 18px rgba(0,0,0,0.28)',
+                      backdropFilter: 'blur(8px)',
+                      ...slide.btnStyle,
+                    }}
+                  >
+                    <span>{slide.cta}</span>
+                    <span>➔</span>
+                  </a>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
