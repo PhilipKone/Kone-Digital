@@ -62,7 +62,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenWizard }) => {
 
   const handleMouseEnter = () => setIsPaused(true);
   const handleMouseLeave = () => setIsPaused(false);
-  const slideClass = direction === 'next' ? 'hero-slide-next' : 'hero-slide-prev';
 
   return (
     <section className="hub-hero" style={{ padding: '3rem 1rem 4rem', maxWidth: '1200px', margin: '0 auto' }}>
@@ -97,6 +96,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenWizard }) => {
         onMouseLeave={handleMouseLeave}
         onFocus={() => setIsPaused(true)}
         onBlur={() => setIsPaused(false)}
+        onPointerDown={(e) => { pointerStartX.current = e.clientX; }}
+        onPointerUp={(e) => {
+          if (pointerStartX.current === null) return;
+          const deltaX = e.clientX - pointerStartX.current;
+          pointerStartX.current = null;
+          if (Math.abs(deltaX) > 48) {
+            if (deltaX < 0) goToNextTab();
+            else goToPrevTab();
+          }
+        }}
         aria-label="Interactive Client Showcase Carousel"
         role="region"
         style={{ 
@@ -203,7 +212,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenWizard }) => {
         </div>
 
         {/* Demo Content Mockup Display with Smooth Cross-Fade */}
-        <div className={hero-slides-stack } style={{ borderRadius: '14px', overflow: 'hidden', minHeight: '360px', position: 'relative', background: '#090d14', display: 'grid' }}>
+        <div className={`hero-slides-stack ${isPaused ? 'is-paused' : ''}`} style={{ borderRadius: '14px', overflow: 'hidden', minHeight: '360px', position: 'relative', background: '#090d14', display: 'grid' }}>
           {/* Arrow navigation buttons */}
           <button
             onClick={goToPrevTab}
