@@ -492,17 +492,34 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
 
                 <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
                   <a
-                    href={directConsultationWhatsappUrl}
+                    href={`https://pay.codkon.com/?${new URLSearchParams({
+                      division: 'Kone Digital',
+                      service: `${selectedPlan.split('(')[0].trim()} — ${businessName}`,
+                      amount: (selectedPlan.match(/\d+/)?.[0] || '499'),
+                      name: businessName,
+                      phone: whatsappNumber,
+                      returnUrl: 'https://digital.codkon.com/'
+                    }).toString()}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-primary"
                     style={{ textDecoration: 'none', padding: '0.85rem 1.8rem', fontSize: '0.92rem' }}
                   >
-                    <span>Submit & Open WhatsApp Brief</span>
+                    <span>Pay &amp; Launch via Kone Pay</span>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <line x1="5" y1="12" x2="19" y2="12"></line>
                       <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
+                  </a>
+
+                  <a
+                    href={directConsultationWhatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-secondary"
+                    style={{ textDecoration: 'none', padding: '0.85rem 1.4rem', fontSize: '0.92rem' }}
+                  >
+                    <span>Send WhatsApp Brief</span>
                   </a>
 
                   <button
