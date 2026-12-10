@@ -193,29 +193,50 @@ export const Pricing: React.FC = () => {
                 </div>
               </div>
 
-              <a 
-                href={`https://wa.me/233551993820?text=${plan.whatsappMsg}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={isSelected ? "btn-primary" : "btn-secondary"}
-                style={{ 
-                  textDecoration: 'none', 
-                  display: 'flex',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  width: '100%',
-                  padding: '0.75rem 1rem',
-                  fontSize: '0.86rem',
-                  borderRadius: '12px'
-                }}
-              >
-                <span>Select Plan</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+                <a
+                  href={`https://pay.codkon.com/?${new URLSearchParams({
+                    division: 'Kone Digital',
+                    service: `${plan.name} (WaaS)`,
+                    amount: String(plan.priceGhs),
+                    returnUrl: 'https://digital.codkon.com/'
+                  }).toString()}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={isSelected ? "btn-primary" : "btn-secondary"}
+                  style={{
+                    textDecoration: 'none',
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    width: '100%',
+                    padding: '0.75rem 1rem',
+                    fontSize: '0.86rem',
+                    borderRadius: '12px'
+                  }}
+                >
+                  <span>Pay &amp; Select Plan</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+                <a
+                  href={`https://wa.me/233551993820?text=${plan.whatsappMsg}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    textDecoration: 'none',
+                    textAlign: 'center',
+                    fontSize: '0.76rem',
+                    color: 'var(--text-muted)',
+                    padding: '0.25rem'
+                  }}
+                >
+                  or Inquire on WhatsApp
+                </a>
+              </div>
             </div>
           );
         })}
