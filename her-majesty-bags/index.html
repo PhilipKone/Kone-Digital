@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Her Majesty Bags | Contemporary Packs, Totes &amp; Travel Carry • Ghana</title>
+  <meta name="description" content="Contemporary backpacks, structured handbags, crossbody packs, and travel duffels crafted for everyday elegance and durability. Delivery across Accra &amp; nationwide." />
+  <link rel="canonical" href="https://digital.codkon.com/her-majesty-bags/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://digital.codkon.com/her-majesty-bags/" />
+  <meta property="og:site_name" content="Her Majesty Bags" />
+  <meta property="og:title" content="Her Majesty Bags | Contemporary Packs &amp; Luxury Carry" />
+  <meta property="og:description" content="Shop structured everyday packs, executive totes, crossbody bags, and travel duffels in Ghana." />
+  <meta name="theme-color" content="#0E2240" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-bg: #0E2240;
+      --navy-deep: #09182E;
+      --navy-facet: #173663;
+      --navy-border: rgba(255, 255, 255, 0.12);
+      --steel-blue: #4A77A8;
+      --steel-hover: #5B89BC;
+      --white: #FFFFFF;
+      --text-muted: #B6C6DC;
+      --card-bg: #FFFFFF;
+      --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--navy-bg);
+      color: var(--white);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(14, 34, 64, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--navy-border);
+    }
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-crown {
+      width: 26px;
+      height: 26px;
+      border: 1.5px solid var(--steel-blue);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      color: #93C5FD;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 18px; }
+    .icon-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.08); }
+    .bag-badge {
+      position: absolute;
+      top: 2px;
+      right: 1px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      background: var(--steel-blue);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 700;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Expandable Search Bar */
+    .search-bar {
+      display: none;
+      padding: 12px 0 16px;
+      border-top: 1px solid var(--navy-border);
+    }
+    .search-bar.open { display: block; }
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--navy-deep);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0 14px;
+    }
+    .search-input-wrap input {
+      width: 100%;
+      height: 42px;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--white);
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    .search-input-wrap input::placeholder { color: var(--text-muted); }
+
+    /* Split-Panel Hero Carousel */
+    .hero-section { position: relative; overflow: hidden; }
+    .hero-stage {
+      position: relative;
+      min-height: 410px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--navy-bg);
+    }
+    .hero-left-geo {
+      position: relative;
+      background: linear-gradient(135deg, #1E447A 0%, #132D54 55%, #0E2240 100%);
+      overflow: hidden;
+    }
+    .hero-left-geo::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(215deg, rgba(74, 119, 168, 0.35) 0%, transparent 55%);
+      clip-path: polygon(0 0, 78% 0, 22% 100%, 0% 100%);
+    }
+    .hero-left-geo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 24, 46, 0.55);
+      clip-path: polygon(45% 0, 100% 0, 100% 100%, 10% 100%);
+    }
+    .hero-right-photo {
+      position: relative;
+      background: radial-gradient(circle at 65% 40%, #24487A 0%, #0C1D38 75%);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+    .hero-right-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.72;
+    }
+    .hero-overlay-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      pointer-events: none;
+    }
+    .hero-center-row {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      pointer-events: auto;
+    }
+    .hero-box {
+      background: var(--navy-deep);
+      padding: 40px 48px;
+      text-align: center;
+      max-width: 470px;
+      width: 100%;
+      margin: 0 auto;
+      box-shadow: 0 20px 50px rgba(4, 12, 26, 0.45);
+    }
+    .hero-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #93C5FD;
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-size: clamp(1.55rem, 3.2vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .btn-cta {
+      display: inline-block;
+      background: var(--steel-blue);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 12px 28px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-cta:hover { background: var(--steel-hover); transform: translateY(-1px); }
+
+    .carousel-arrow {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1.35rem;
+      transition: color 0.2s, transform 0.2s;
+      flex-shrink: 0;
+    }
+    .carousel-arrow:hover { color: var(--white); transform: scale(1.1); }
+
+    .hero-dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 22px;
+      pointer-events: auto;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.32);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .dot.active { background: var(--white); transform: scale(1.2); }
+
+    /* New Arrivals Shelf */
+    .arrivals-section {
+      padding: 46px 0 38px;
+      border-bottom: 1px solid var(--navy-border);
+    }
+    .section-heading {
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 26px;
+    }
+    .arrivals-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .arrivals-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    /* Product Cards (1:1 Crisp White Studio Frame) */
+    .product-card {
+      cursor: pointer;
+      group: card;
+    }
+    .card-frame {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: var(--card-bg);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .card-frame img {
+      width: 84%;
+      height: 84%;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+    .product-card:hover .card-frame img { transform: scale(1.05); }
+    .quick-add {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: var(--navy-deep);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 7px 11px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s, transform 0.2s, background 0.2s;
+    }
+    .product-card:hover .quick-add { opacity: 1; transform: translateY(0); }
+    .quick-add:hover { background: var(--steel-blue); }
+
+    .card-meta { padding-top: 10px; }
+    .card-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.35;
+    }
+    .card-price {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Main Catalog & Filter Sidebar */
+    .catalog-section { padding: 44px 0 72px; }
+    .catalog-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 88px;
+    }
+    .filter-group {
+      padding-bottom: 22px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--navy-border);
+    }
+    .filter-group:last-child { border-bottom: none; }
+    .filter-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .filter-options { display: flex; flex-direction: column; gap: 11px; }
+    .filter-options.collapsed { display: none; }
+    .filter-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s;
+    }
+    .filter-label:hover { color: var(--white); }
+    .filter-label input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: transparent;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .filter-label input:checked {
+      background: var(--steel-blue);
+      border-color: var(--steel-blue);
+    }
+    .filter-label input:checked::after {
+      content: '✓';
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+    .clear-filters {
+      font-size: 0.78rem;
+      color: #93C5FD;
+      text-decoration: underline;
+      margin-top: 6px;
+    }
+
+    .catalog-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+    .result-count { font-size: 0.84rem; color: var(--text-muted); }
+    .sort-select {
+      background: var(--navy-deep);
+      color: var(--white);
+      border: 1px solid var(--navy-border);
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px 24px;
+    }
+    .main-grid .card-frame { padding: 24px; }
+    .main-grid .card-name { font-size: 0.94rem; }
+    .main-grid .card-price { font-size: 0.9rem; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--navy-deep);
+      border: 1px solid var(--navy-border);
+    }
+
+    /* Quick View Modal & Slide-Over Cart Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 13, 26, 0.75);
+      z-index: 60;
+      display: none;
+    }
+    .backdrop.open { display: block; }
+
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(92vw, 720px);
+      background: var(--navy-deep);
+      border: 1px solid var(--navy-border);
+      z-index: 70;
+      display: none;
+      grid-template-columns: 1fr 1fr;
+    }
+    .modal.open { display: grid; }
+    .modal-img {
+      background: var(--white);
+      aspect-ratio: 1 / 1;
+      padding: 28px;
+      display: grid;
+      place-items: center;
+    }
+    .modal-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .modal-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #93C5FD;
+    }
+    .modal-title { font-size: 1.35rem; font-weight: 800; margin-top: 6px; }
+    .modal-price { font-size: 1.1rem; font-weight: 700; color: var(--white); margin-top: 6px; }
+    .modal-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-top: 12px; }
+    .modal-specs {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--navy-border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 5px;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(100vw, 400px);
+      height: 100vh;
+      background: var(--navy-deep);
+      border-left: 1px solid var(--navy-border);
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--navy-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .cart-row {
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--navy-border);
+    }
+    .cart-thumb {
+      width: 60px;
+      height: 60px;
+      background: var(--white);
+      padding: 6px;
+      display: grid;
+      place-items: center;
+    }
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      border: 1px solid var(--navy-border);
+      padding: 2px 8px;
+      font-size: 0.8rem;
+    }
+    .drawer-foot {
+      padding: 18px 22px 24px;
+      border-top: 1px solid var(--navy-border);
+      background: #071224;
+    }
+    .delivery-input {
+      width: 100%;
+      background: var(--navy-bg);
+      border: 1px solid var(--navy-border);
+      color: var(--white);
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      margin: 10px 0 14px;
+      outline: none;
+    }
+    .wa-checkout {
+      width: 100%;
+      background: #25D366;
+      color: #062110;
+      font-weight: 800;
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 14px;
+      text-align: center;
+      transition: filter 0.2s;
+    }
+    .wa-checkout:hover { filter: brightness(1.06); }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--navy-border);
+      background: var(--navy-deep);
+      padding: 36px 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-stage { grid-template-columns: 1fr; min-height: 360px; }
+      .hero-right-photo { display: none; }
+      .hero-box { padding: 30px 22px; }
+      .arrivals-grid { grid-template-columns: repeat(2, 1fr); }
+      .catalog-layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .filter-group { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+      .modal { grid-template-columns: 1fr; max-height: 90vh; overflow-y: auto; }
+    }
+    @media (max-width: 520px) {
+      .main-grid { grid-template-columns: repeat(2, 1fr); gap: 16px 14px; }
+      .main-grid .card-frame { padding: 14px; }
+      .sidebar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="brand">
+          <span class="brand-crown">&#9813;</span>
+          <span>HER MAJESTY BAGS</span>
+        </a>
+        <div class="nav-actions">
+          <button class="icon-btn" id="searchToggle" aria-label="Search bags" title="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <a href="#catalog" class="icon-btn" aria-label="Collections" title="Collections">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </a>
+          <button class="icon-btn" id="bagToggle" aria-label="Shopping Bag" title="Your Bag">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="bag-badge" id="bagCount">0</span>
+          </button>
+        </div>
+      </div>
+      <div class="search-bar" id="searchBar">
+        <div class="search-input-wrap">
+          <input type="search" id="searchInput" placeholder="Search backpacks, executive totes, crossbody, travel duffels..." />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Split-Panel Hero Carousel -->
+  <section class="hero-section">
+    <div class="hero-stage">
+      <div class="hero-left-geo"></div>
+      <div class="hero-right-photo">
+        <img id="heroRightImg" src="hero-banner.jpg" alt="Her Majesty Bags Collection" onerror="this.style.display='none'" />
+      </div>
+      <div class="hero-overlay-wrap">
+        <div class="hero-center-row">
+          <button class="carousel-arrow" id="heroPrev" aria-label="Previous slide">&#8249;</button>
+          <div class="hero-box">
+            <div class="hero-kicker" id="heroKicker">2026 SIGNATURE EDITION</div>
+            <h1 class="hero-title" id="heroTitle">CARRY ROYALTY EVERYWHERE</h1>
+            <a href="#catalog" class="btn-cta" id="heroCta">SHOP NOW</a>
+          </div>
+          <button class="carousel-arrow" id="heroNext" aria-label="Next slide">&#8250;</button>
+        </div>
+        <div class="hero-dots" id="heroDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Arrivals Carousel Shelf -->
+  <section class="arrivals-section">
+    <div class="container">
+      <h2 class="section-heading">New Arrivals</h2>
+      <div class="arrivals-row">
+        <button class="carousel-arrow" id="arrPrev" aria-label="Previous arrivals">&#8249;</button>
+        <div class="arrivals-grid" id="arrivalsGrid"></div>
+        <button class="carousel-arrow" id="arrNext" aria-label="Next arrivals">&#8250;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sidebar-Filtered Main Catalog -->
+  <main class="catalog-section" id="catalog">
+    <div class="container">
+      <div class="catalog-layout">
+        <aside class="sidebar" aria-label="Product Filters">
+          <div class="filter-group">
+            <button class="filter-header" type="button" data-toggle="catGroup">
+              <span>Filters</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="filter-options" id="catGroup">
+              <label class="filter-label"><input type="checkbox" name="category" value="Backpacks" /> Backpacks</label>
+              <label class="filter-label"><input type="checkbox" name="category" value="Totes & Handbags" /> Totes &amp; Handbags</label>
+              <label class="filter-label"><input type="checkbox" name="category" value="Crossbody" /> Crossbody Packs</label>
+              <label class="filter-label"><input type="checkbox" name="category" value="Travel & Duffels" /> Travel &amp; Duffels</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <button class="filter-header" type="button" data-toggle="tierGroup">
+              <span>Collection &amp; Price</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="filter-options" id="tierGroup">
+              <label class="filter-label"><input type="checkbox" name="tier" value="Everyday" /> Everyday Carry</label>
+              <label class="filter-label"><input type="checkbox" name="tier" value="Executive" /> Executive Series</label>
+              <label class="filter-label"><input type="checkbox" name="price" value="under400" /> Under GH&#8373; 400</label>
+              <label class="filter-label"><input type="checkbox" name="price" value="400plus" /> GH&#8373; 400 &amp; Above</label>
+            </div>
+            <button type="button" class="clear-filters" id="clearFilters" style="display:none;">Reset filters</button>
+          </div>
+        </aside>
+
+        <div>
+          <div class="catalog-toolbar">
+            <div class="result-count" id="resultCount">Showing 8 bags</div>
+            <select class="sort-select" id="sortSelect" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+            </select>
+          </div>
+          <div class="main-grid" id="mainGrid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#fff;letter-spacing:0.1em;">HER MAJESTY BAGS</strong>
+        <p style="margin-top:4px;">Accra, Ghana &bull; Same-Day Dispatch in Greater Accra &amp; Nationwide Delivery</p>
+      </div>
+      <div>Crafted by <strong style="color:#fff;">Kone Digital</strong></div>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal & Cart Drawer -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="modal" id="quickModal" role="dialog" aria-modal="true">
+    <div class="modal-img"><img id="mImg" src="" alt="" style="width:82%;height:82%;object-fit:contain;" /></div>
+    <div class="modal-body">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="modal-cat" id="mCat"></span>
+          <button id="mClose" style="font-size:1.3rem;line-height:1;">&times;</button>
+        </div>
+        <h3 class="modal-title" id="mTitle"></h3>
+        <div class="modal-price" id="mPrice"></div>
+        <p class="modal-desc" id="mDesc"></p>
+        <div class="modal-specs" id="mSpecs"></div>
+      </div>
+      <button class="btn-cta" id="mAddBtn" style="width:100%;text-align:center;">ADD TO BAG</button>
+    </div>
+  </div>
+
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping Bag">
+    <div class="drawer-head">
+      <strong style="letter-spacing:0.08em;font-size:0.9rem;">YOUR SHOPPING BAG</strong>
+      <button id="cartClose" style="font-size:1.4rem;line-height:1;">&times;</button>
+    </div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.95rem;">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">GH&#8373; 0</span>
+      </div>
+      <input type="text" id="deliveryInput" class="delivery-input" placeholder="Delivery area (e.g. East Legon, Osu, Kumasi)" />
+      <button type="button" class="wa-checkout" id="waCheckout">Order via WhatsApp</button>
+    </div>
+  </aside>
+
+  <script>
+    // Update with client's WhatsApp business number (country code + digits, no +)
+    const WHATSAPP_NUMBER = '233551993820';
+
+    // Crisp studio SVG fallback generator so every white 1:1 card looks sharp immediately
+    function bagSvg(type, bodyColor, trimColor) {
+      const shapes = {
+        backpack: '<rect x="62" y="48" width="76" height="106" rx="18" fill="' + bodyColor + '"/><path d="M84 48 V36 Q100 24 116 36 V48" fill="none" stroke="' + trimColor + '" stroke-width="6"/><rect x="74" y="96" width="52" height="44" rx="8" fill="' + trimColor + '"/><line x1="76" y1="84" x2="124" y2="84" stroke="#94A3B8" stroke-width="3"/>',
+        tote: '<rect x="52" y="72" width="96" height="84" rx="8" fill="' + bodyColor + '"/><path d="M76 72 V44 Q100 28 124 44 V72" fill="none" stroke="' + trimColor + '" stroke-width="6"/><rect x="92" y="92" width="16" height="12" rx="2" fill="#D4AF37"/>',
+        crossbody: '<rect x="64" y="78" width="72" height="66" rx="12" fill="' + bodyColor + '"/><path d="M64 98 H136 L128 78 H72 Z" fill="' + trimColor + '"/><path d="M74 78 L100 32 L126 78" fill="none" stroke="' + trimColor + '" stroke-width="4"/><circle cx="100" cy="104" r="5" fill="#D4AF37"/>',
+        duffel: '<rect x="36" y="78" width="128" height="68" rx="18" fill="' + bodyColor + '"/><rect x="68" y="78" width="10" height="68" fill="' + trimColor + '"/><rect x="122" y="78" width="10" height="68" fill="' + trimColor + '"/><path d="M74 78 V54 Q100 42 126 54 V78" fill="none" stroke="' + trimColor + '" stroke-width="5"/>'
+      };
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' + (shapes[type] || shapes.backpack) + '</svg>';
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    const HERO_SLIDES = [
+      { kicker: '2026 SIGNATURE EDITION', title: 'CARRY ROYALTY EVERYWHERE', cta: 'SHOP NOW' },
+      { kicker: 'EXECUTIVE SERIES', title: 'BUILT FOR WORK & CITY COMMUTES', cta: 'EXPLORE PACKS' },
+      { kicker: 'STRUCTURED ELEGANCE', title: 'TIMELESS TOTES & HANDBAGS', cta: 'VIEW COLLECTION' },
+      { kicker: 'WEEKEND & FLIGHT READY', title: 'DURABLE TRAVEL DUFFELS', cta: 'SHOP TRAVEL' }
+    ];
+
+    const PRODUCTS = [
+      { id: 'hmb-1', name: 'Royal City Commuter Pack', price: 380, category: 'Backpacks', tier: 'Everyday', isNew: true, img: 'bag-01.jpg', fallback: bagSvg('backpack', '#1E3A5F', '#0F172A'), desc: 'Water-resistant ballistic nylon commuter backpack with padded 16-inch laptop sleeve and hidden anti-theft pocket.', specs: 'Capacity: 22L • Fits up to 16" Laptop • Water-Repellent' },
+      { id: 'hmb-2', name: 'Sovereign Structured Tote', price: 450, category: 'Totes & Handbags', tier: 'Executive', isNew: true, img: 'bag-02.jpg', fallback: bagSvg('tote', '#111827', '#334155'), desc: 'Full-grain vegan leather executive tote with gold-tone clasp hardware, reinforced base studs, and detachable strap.', specs: 'Dimensions: 36 × 28 × 14 cm • Gold Hardware • Zip Closure' },
+      { id: 'hmb-3', name: 'Accra Executive Traveler Pack', price: 520, category: 'Backpacks', tier: 'Executive', isNew: true, img: 'bag-03.jpg', fallback: bagSvg('backpack', '#0F172A', '#1E293B'), desc: 'Clamshell-opening business and flight backpack featuring USB charging pass-through and luggage trolley strap.', specs: 'Capacity: 28L • Cabin Approved • Ergonomic Back Mesh' },
+      { id: 'hmb-4', name: 'Crown Quilted Crossbody', price: 320, category: 'Crossbody', tier: 'Everyday', isNew: true, img: 'bag-04.jpg', fallback: bagSvg('crossbody', '#1E293B', '#475569'), desc: 'Compact day-to-evening crossbody silhouette with dual interior compartments and adjustable woven-chain strap.', specs: 'Dimensions: 24 × 17 × 8 cm • Magnetic Flap • Lightweight' },
+      { id: 'hmb-5', name: 'Majesty Weekender Duffel', price: 620, category: 'Travel & Duffels', tier: 'Executive', isNew: true, img: 'bag-05.jpg', fallback: bagSvg('duffel', '#162E52', '#09182E'), desc: 'Structured weekend travel duffel with dedicated bottom shoe compartment and padded shoulder carry strap.', specs: 'Capacity: 40L • Separate Shoe Vault • Reinforced Handles' },
+      { id: 'hmb-6', name: 'Empress Top-Handle Satchel', price: 480, category: 'Totes & Handbags', tier: 'Executive', isNew: false, img: 'bag-06.jpg', fallback: bagSvg('tote', '#27272A', '#09090B'), desc: 'Architectural top-handle satchel tailored for boardroom meetings, formal events, and polished daily wear.', specs: 'Dimensions: 31 × 23 × 12 cm • Suede-Touch Lining' },
+      { id: 'hmb-7', name: 'Metro Slim Sling Crossbody', price: 290, category: 'Crossbody', tier: 'Everyday', isNew: false, img: 'bag-07.jpg', fallback: bagSvg('crossbody', '#1E3A5F', '#0E2240'), desc: 'Hands-free urban sling pack engineered for quick access to phones, power banks, keys, and travel documents.', specs: 'Capacity: 6L • Weatherproof Zippers • Ambidextrous Strap' },
+      { id: 'hmb-8', name: 'Heritage Canvas & Leather Pack', price: 410, category: 'Backpacks', tier: 'Everyday', isNew: false, img: 'bag-08.jpg', fallback: bagSvg('backpack', '#334155', '#1E293B'), desc: 'Heavy-duty waxed canvas rucksack trimmed with full-grain leather straps and quick-release magnetic buckles.', specs: 'Capacity: 24L • 15.6" Padded Sleeve • Brass Hardware' }
+    ];
+
+    let heroIdx = 0;
+    let arrivalOffset = 0;
+    let cart = JSON.parse(localStorage.getItem('hmb_cart') || '[]');
+    let activeModalProduct = null;
+
+    const fmt = (n) => 'GH₵ ' + Number(n).toLocaleString();
+
+    function renderHero() {
+      const s = HERO_SLIDES[heroIdx];
+      document.getElementById('heroKicker').textContent = s.kicker;
+      document.getElementById('heroTitle').textContent = s.title;
+      document.getElementById('heroCta').textContent = s.cta;
+      document.getElementById('heroDots').innerHTML = HERO_SLIDES.map((_, i) =>
+        '<button class="dot ' + (i === heroIdx ? 'active' : '') + '" aria-label="Slide ' + (i + 1) + '" onclick="setHero(' + i + ')"></button>'
+      ).join('');
+    }
+    window.setHero = (i) => { heroIdx = i; renderHero(); };
+    document.getElementById('heroPrev').onclick = () => { heroIdx = (heroIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length; renderHero(); };
+    document.getElementById('heroNext').onclick = () => { heroIdx = (heroIdx + 1) % HERO_SLIDES.length; renderHero(); };
+
+    function cardHtml(p) {
+      return '<article class="product-card" onclick="openModal('' + p.id + '')">' +
+        '<div class="card-frame">' +
+          '<img src="' + p.img + '" data-fallback="' + p.fallback + '" alt="' + p.name + '" loading="lazy" onerror="this.onerror=null;this.src=this.dataset.fallback;" />' +
+          '<button type="button" class="quick-add" onclick="event.stopPropagation();addToCart('' + p.id + '')">+ ADD</button>' +
+        '</div>' +
+        '<div class="card-meta">' +
+          '<div class="card-name">' + p.name + '</div>' +
+          '<div class="card-price">' + fmt(p.price) + '</div>' +
+        '</div>' +
+      '</article>';
+    }
+
+    function renderArrivals() {
+      const newItems = PRODUCTS.filter(p => p.isNew);
+      const visible = [];
+      for (let i = 0; i < 4; i++) {
+        visible.push(newItems[(arrivalOffset + i) % newItems.length]);
+      }
+      document.getElementById('arrivalsGrid').innerHTML = visible.map(cardHtml).join('');
+    }
+    document.getElementById('arrPrev').onclick = () => { arrivalOffset = (arrivalOffset - 1 + 5) % 5; renderArrivals(); };
+    document.getElementById('arrNext').onclick = () => { arrivalOffset = (arrivalOffset + 1) % 5; renderArrivals(); };
+
+    function renderCatalog() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cats = [...document.querySelectorAll('input[name="category"]:checked')].map(el => el.value);
+      const tiers = [...document.querySelectorAll('input[name="tier"]:checked')].map(el => el.value);
+      const prices = [...document.querySelectorAll('input[name="price"]:checked')].map(el => el.value);
+      const sort = document.getElementById('sortSelect').value;
+
+      const hasFilters = cats.length || tiers.length || prices.length || q.length;
+      document.getElementById('clearFilters').style.display = hasFilters ? 'inline-block' : 'none';
+
+      let list = PRODUCTS.filter(p => {
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        const matchCat = !cats.length || cats.includes(p.category);
+        const matchTier = !tiers.length || tiers.includes(p.tier);
+        const matchPrice = !prices.length || (
+          (prices.includes('under400') && p.price < 400) ||
+          (prices.includes('400plus') && p.price >= 400)
+        );
+        return matchQ && matchCat && matchTier && matchPrice;
+      });
+
+      if (sort === 'low') list.sort((a, b) => a.price - b.price);
+      if (sort === 'high') list.sort((a, b) => b.price - a.price);
+
+      document.getElementById('resultCount').textContent = 'Showing ' + list.length + ' ' + (list.length === 1 ? 'bag' : 'bags');
+      document.getElementById('mainGrid').innerHTML = list.length
+        ? list.map(cardHtml).join('')
+        : '<div class="empty-state"><p style="margin-bottom:14px;">No bags match those filters.</p><button class="btn-cta" onclick="resetAllFilters()">SHOW ALL BAGS</button></div>';
+    }
+
+    window.resetAllFilters = () => {
+      document.querySelectorAll('.sidebar input[type="checkbox"]').forEach(cb => cb.checked = false);
+      document.getElementById('searchInput').value = '';
+      renderCatalog();
+    };
+    document.getElementById('clearFilters').onclick = window.resetAllFilters;
+    document.querySelectorAll('.sidebar input[type="checkbox"]').forEach(cb => cb.onchange = renderCatalog);
+    document.getElementById('sortSelect').onchange = renderCatalog;
+    document.getElementById('searchInput').oninput = renderCatalog;
+
+    document.getElementById('searchToggle').onclick = () => {
+      const bar = document.getElementById('searchBar');
+      bar.classList.toggle('open');
+      if (bar.classList.contains('open')) document.getElementById('searchInput').focus();
+    };
+
+    document.querySelectorAll('[data-toggle]').forEach(btn => {
+      btn.onclick = () => document.getElementById(btn.dataset.toggle).classList.toggle('collapsed');
+    });
+
+    // Quick View Modal
+    window.openModal = (id) => {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      activeModalProduct = p;
+      const img = document.getElementById('mImg');
+      img.src = p.img;
+      img.onerror = () => { img.onerror = null; img.src = p.fallback; };
+      document.getElementById('mCat').textContent = p.category + ' • ' + p.tier;
+      document.getElementById('mTitle').textContent = p.name;
+      document.getElementById('mPrice').textContent = fmt(p.price);
+      document.getElementById('mDesc').textContent = p.desc;
+      document.getElementById('mSpecs').textContent = p.specs;
+      document.getElementById('backdrop').classList.add('open');
+      document.getElementById('quickModal').classList.add('open');
+    };
+
+    function closeOverlays() {
+      document.getElementById('backdrop').classList.remove('open');
+      document.getElementById('quickModal').classList.remove('open');
+      document.getElementById('cartDrawer').classList.remove('open');
+    }
+    document.getElementById('backdrop').onclick = closeOverlays;
+    document.getElementById('mClose').onclick = closeOverlays;
+    document.getElementById('cartClose').onclick = closeOverlays;
+    document.getElementById('mAddBtn').onclick = () => {
+      if (activeModalProduct) {
+        addToCart(activeModalProduct.id);
+        closeOverlays();
+        openCart();
+      }
+    };
+
+    // Cart Drawer & WhatsApp Checkout
+    function saveCart() {
+      localStorage.setItem('hmb_cart', JSON.stringify(cart));
+      const totalQty = cart.reduce((s, item) => s + item.qty, 0);
+      document.getElementById('bagCount').textContent = totalQty;
+    }
+
+    window.addToCart = (id) => {
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id, qty: 1 });
+      saveCart();
+      renderCart();
+    };
+
+    window.changeQty = (id, delta) => {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      saveCart();
+      renderCart();
+    };
+
+    function renderCart() {
+      const box = document.getElementById('cartItems');
+      if (!cart.length) {
+        box.innerHTML = '<p style="color:var(--text-muted);font-size:0.86rem;text-align:center;margin-top:40px;">Your shopping bag is currently empty.</p>';
+        document.getElementById('cartSubtotal').textContent = 'GH₵ 0';
+        return;
+      }
+      let subtotal = 0;
+      box.innerHTML = cart.map(item => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        if (!p) return '';
+        subtotal += p.price * item.qty;
+        return '<div class="cart-row">' +
+          '<div class="cart-thumb"><img src="' + p.img + '" data-fallback="' + p.fallback + '" alt="' + p.name + '" style="width:85%;height:85%;object-fit:contain;" onerror="this.onerror=null;this.src=this.dataset.fallback;" /></div>' +
+          '<div>' +
+            '<div style="font-size:0.84rem;font-weight:700;">' + p.name + '</div>' +
+            '<div style="font-size:0.8rem;color:var(--text-muted);">' + fmt(p.price) + '</div>' +
+            '<div class="qty-controls">' +
+              '<button type="button" onclick="changeQty('' + p.id + '', -1)">&minus;</button>' +
+              '<span>' + item.qty + '</span>' +
+              '<button type="button" onclick="changeQty('' + p.id + '', 1)">+</button>' +
+            '</div>' +
+          '</div>' +
+          '<div style="font-size:0.84rem;font-weight:700;">' + fmt(p.price * item.qty) + '</div>' +
+        '</div>';
+      }).join('');
+      document.getElementById('cartSubtotal').textContent = fmt(subtotal);
+    }
+
+    function openCart() {
+      renderCart();
+      document.getElementById('backdrop').classList.add('open');
+      document.getElementById('cartDrawer').classList.add('open');
+    }
+    document.getElementById('bagToggle').onclick = openCart;
+
+    document.getElementById('waCheckout').onclick = () => {
+      if (!cart.length) return alert('Add at least one bag to your shopping bag first.');
+      const loc = document.getElementById('deliveryInput').value.trim() || 'Accra';
+      let total = 0;
+      const lines = cart.map((item, idx) => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        const lineTotal = p.price * item.qty;
+        total += lineTotal;
+        return (idx + 1) + '. ' + p.name + ' (x' + item.qty + ') - ' + fmt(lineTotal);
+      });
+      const msg = [
+        'Hello Her Majesty Bags! I would like to place an order:',
+        '',
+        ...lines,
+        '',
+        'Subtotal: ' + fmt(total),
+        'Delivery Location: ' + loc
+      ].join('
+');
+      window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    };
+
+    renderHero();
+    renderArrivals();
+    renderCatalog();
+    saveCart();
+  </script>
+</body>
+</html>
