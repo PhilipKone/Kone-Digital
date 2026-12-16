@@ -1,4 +1,4 @@
-const CACHE_NAME = 'paf-v202612161825';
+const CACHE_NAME = 'paf-v202612161840';
 const CORE_ASSETS = [
   './',
   './index.html',

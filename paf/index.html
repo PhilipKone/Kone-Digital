@@ -702,8 +702,7 @@
     box-shadow: 0 3px 10px rgba(11, 37, 69, 0.08);
   }
 </style>
-<style id="paf-mobile-support-fixes">
-  /* Prevent mid-word / single-letter wrapping and card overlap under Flagship Programmes */
+<style id="paf-support-safe-fix">
   #view-support .panel,
   #view-support .card,
   #view-support [class*="flagship"],
@@ -726,7 +725,6 @@
     line-height: 1.25;
   }
 
-  /* Arrange UN Sustainable Development Goals as a clean 2x2 grid on narrow screens */
   @media (max-width: 520px) {
     #view-support .sdg-grid,
     #view-support .sdg-row,
@@ -746,36 +744,22 @@
     }
   }
 </style>
-<style id="paf-sdg-2x2-rule">
-  @media (max-width: 520px) {
-    .sdgm-2x2 {
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 8px !important;
-      flex-wrap: wrap !important;
-    }
-    .sdgm-2x2 > * {
-      min-width: 0 !important;
-      max-width: 100% !important;
-    }
-  }
-</style>
 </head>
 <body>
-  <div class="app-frame sdgm-2x2">
+  <div class="app-frame">
     <header class="top-bar">
-      <div class="top-brand sdgm-2x2">
-        <div class="crest-box sdgm-2x2">
+      <div class="top-brand">
+        <div class="crest-box">
           <img src="./icons/icon-192.png" alt="PAF" />
         </div>
-        <div class="sdgm-2x2">
-          <div class="top-title sdgm-2x2">Potentials Aid Foundation</div>
+        <div class="">
+          <div class="top-title">Potentials Aid Foundation</div>
 </div>
       </div>
       <button class="install-btn" onclick="triggerInstall()">Install App</button>
     </header>
 
-    <div id="toast" class="toast sdgm-2x2">Copied</div>
+    <div id="toast" class="toast">Copied</div>
     <button id="updatePill" class="update-pill" type="button" onclick="window.location.reload()" aria-live="polite">
       <span>App update ready</span>
       <span class="badge">Tap to refresh</span>
@@ -1296,7 +1280,7 @@
         <div class="list-group">
           <div class="list-row" style="cursor:default;">
             <div class="row-body">
-              <div class="row-title"><span style="display:block; max-width:100%; overflow-wrap:break-word; word-break:normal;">October: Dyslexia &amp; SLDs Awareness Month</span></div>
+              <div class="row-title">October: Dyslexia &amp; SLDs Awareness Month</div>
               <div class="row-desc" style="white-space:normal;">National advocacy, diagnostic assessment drives, Ghana prevalence research, and teacher/parent workshops.</div>
             </div>
 
