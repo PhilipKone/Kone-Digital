@@ -967,7 +967,16 @@
 
         <div class="panel">
           <div class="eyebrow">Official Giving &amp; Grant Channels</div>
-          <div style="font-size:0.92rem; font-weight:700; color:var(--navy);">Potentials Aid Foundation</div>
+          <div class="eyebrow">Official Giving &amp; Grant Channels</div>
+          <div style="font-size:0.95rem; font-weight:700; color:var(--navy); margin-bottom:6px;">Potentials Aid Foundation</div>
+          <p class="lead" style="margin-bottom:10px;">
+            Tap Donate to view MTN MoMo, Local Bank, and International Wire details.
+          </p>
+          <button type="button" id="donateToggleBtn" class="btn btn-primary" onclick="toggleDonateDrawer()" aria-expanded="false">
+            Donate
+          </button>
+          <div id="donateDrawer" style="display:none; margin-top:12px; padding-top:12px; border-top:1px solid var(--line);">
+            <div style="font-size:0.92rem; font-weight:700; color:var(--navy);">Potentials Aid Foundation</div>
 
           <div class="pay-tabs" role="tablist" aria-label="Payment Channels">
             <button type="button" class="pay-tab active" data-pay="momo" onclick="setPayChannel('momo')">
@@ -1062,6 +1071,7 @@
           <button type="button" class="btn btn-secondary" style="margin-top:11px;" onclick="sendWhatsApp('Hello PAF Secretariat, I have completed a contribution/grant transfer and would like to share the payment receipt.')">
             Share Transfer Receipt via WhatsApp
           </button>
+          </div>
         </div>
 
         <div class="panel">
@@ -1532,7 +1542,16 @@
         });
       });
     }
-  </script>
+  
+      function toggleDonateDrawer() {
+        const drawer = document.getElementById('donateDrawer');
+        const btn = document.getElementById('donateToggleBtn');
+        if (!drawer || !btn) return;
+        const isOpen = drawer.style.display === 'block';
+        drawer.style.display = isOpen ? 'none' : 'block';
+        btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+        btn.textContent = isOpen ? 'Donate' : 'Hide Payment Options';
+      }</script>
 </body>
 </html>
 
